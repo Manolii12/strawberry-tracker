@@ -26,8 +26,8 @@ function html() {
     <section>
       <h3>🍓 Periode</h3>
       <div class="chips">
-        ${FLOW.map((f) => `<button class="chip flow ${e.flow === f.id ? 'on' : ''}" data-action="log-flow" data-id="${f.id}">
-          <span class="drops">${drops(f.drops)}</span>${f.label}</button>`).join('')}
+        ${FLOW.map((f) => `<button class="chip ${f.id === 'none' ? '' : 'flow'} ${e.flow === f.id ? 'on' : ''}" data-action="log-flow" data-id="${f.id}">
+          ${f.id === 'none' ? '' : `<span class="drops">${drops(f.drops)}</span>`}${f.label}</button>`).join('')}
       </div>
     </section>
 
