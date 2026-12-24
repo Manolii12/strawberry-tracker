@@ -39,7 +39,7 @@ export async function openDB() {
   db = await req(r);
 
   const days = await req(store('days').getAll());
-  state.days = new Map(days.map((d) => [d.date, d]));
+  state.days = new Map(days.map((d) => [d.date, migrateDay(d)]));
   const settings = await req(store('kv').get('settings'));
   state.settings = { ...DEFAULT_SETTINGS, ...(settings || {}) };
 
@@ -51,8 +51,14 @@ export function getDay(date) {
   return state.days.get(date) || { date };
 }
 
+// Lust war kurz eine Ja/Nein-Stimmung (v7) und ist jetzt eine Skala: "Ja" wird zu 3 von 5.
+function migrateDay(d) {
+  if (!d.mood?.includes('lust')) return d;
+  return { ...d, mood: d.mood.filter((m) => m !== 'lust'), libido: d.libido || 3 };
+}
+
 function isEmpty(e) {
-  return !e.flow && !e.symptoms?.length && !e.mood?.length && !e.energy && !e.sleep && !e.body && !e.activity?.length && !e.pain && !e.note?.trim();
+  return !e.flow && !e.symptoms?.length && !e.mood?.length && !e.libido && !e.energy && !e.sleep && !e.body && !e.activity?.length && !e.pain && !e.note?.trim();
 }
 
 export async function saveDay(entry) {
@@ -86,7 +92,7 @@ export async function importData(data) {
   if (data?.app !== 'strawberry-tracker' || !Array.isArray(data.days)) {
     throw new Error('Das ist keine Strawberry-Tracker-Sicherung.');
   }
-  const valid = data.days.filter((d) => typeof d?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date));
+  const valid = data.days.filter((d) => typeof d?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date)).map(migrateDay);
   const tx = db.transaction(['days', 'kv'], 'readwrite');
   tx.objectStore('days').clear();
   for (const d of valid) tx.objectStore('days').put(d);

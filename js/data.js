@@ -28,7 +28,6 @@ export const MOODS = [
   { id: 'ruhig', label: 'Ruhig', emoji: '😌' },
   { id: 'energisch', label: 'Voller Energie', emoji: '⚡' },
   { id: 'verliebt', label: 'Verliebt', emoji: '🥰' },
-  { id: 'lust', label: 'Lust', emoji: '🔥' },
   { id: 'sensibel', label: 'Sensibel', emoji: '🥺' },
   { id: 'gereizt', label: 'Gereizt', emoji: '😤' },
   { id: 'traurig', label: 'Traurig', emoji: '😢' },
@@ -40,6 +39,7 @@ export const LEVELS = {
   energy: ['sehr wenig', 'wenig', 'okay', 'gut', 'super'],
   sleep: ['sehr schlecht', 'schlecht', 'okay', 'gut', 'super'],
   body: ['unwohl', 'eher unwohl', 'okay', 'wohl', 'richtig gut'],
+  libido: ['kaum', 'wenig', 'mittel', 'viel', 'sehr viel'],
 };
 
 export const ACTIVITIES = [

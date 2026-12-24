@@ -7,6 +7,7 @@ import { register, openSheet, updateSheet, closeSheet, rerender } from '../ui.js
 
 let entry = null;
 
+const libidoText = (v) => (v ? `${v}/5 · ${LEVELS.libido[v - 1]}` : 'nicht eingetragen');
 const drops = (n) => (n ? '💧'.repeat(n) : '·');
 
 function html() {
@@ -48,6 +49,11 @@ function html() {
       <div class="chips">
         ${MOODS.map((m) => `<button class="chip ${e.mood?.includes(m.id) ? 'on' : ''}" data-action="log-toggle" data-key="mood" data-id="${m.id}">${m.emoji} ${m.label}</button>`).join('')}
       </div>
+    </section>
+
+    <section>
+      <h3>🔥 Lust <span class="muted small" id="libido-val">${libidoText(e.libido)}</span></h3>
+      <input class="range" type="range" min="0" max="5" step="1" value="${e.libido ?? 0}" data-change="log-libido" data-live aria-label="Lust" aria-valuetext="${libidoText(e.libido)}">
     </section>
 
     <section>
@@ -141,6 +147,13 @@ register({
   'log-pain': (el) => {
     entry.pain = Number(el.value) || null;
     document.getElementById('pain-val').textContent = entry.pain ? `${entry.pain}/10` : 'keine';
+    persist(false);
+  },
+  'log-libido': (el) => {
+    entry.libido = Number(el.value) || null;
+    const text = libidoText(entry.libido);
+    document.getElementById('libido-val').textContent = text;
+    el.setAttribute('aria-valuetext', text);
     persist(false);
   },
   'log-note': (el) => {

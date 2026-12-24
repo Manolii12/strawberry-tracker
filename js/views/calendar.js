@@ -33,7 +33,7 @@ export function render() {
     else if (info?.predictedPeriod && iso >= t) cls.push('pred');
     else if (info?.ovulation) cls.push('ovu');
     else if (info?.fertile) cls.push('fertile');
-    const hasLog = e && (e.flow === 'none' || e.symptoms?.length || e.mood?.length || e.note || e.energy || e.sleep || e.body || e.activity?.length || e.pain);
+    const hasLog = e && (e.flow === 'none' || e.symptoms?.length || e.mood?.length || e.libido || e.note || e.energy || e.sleep || e.body || e.activity?.length || e.pain);
     const bar = info && !cls.includes('period') ? `<span class="phase-bar" style="background:${PHASES[info.phase].color}"></span>` : '';
     cells.push(`<button class="${cls.join(' ')}" data-action="cal-day" data-date="${iso}" aria-label="${iso}">
       ${d.getDate()}${hasLog ? '<span class="dot"></span>' : ''}${bar}</button>`);
