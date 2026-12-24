@@ -73,6 +73,7 @@ function todaySummary(e) {
   if (e.pain) bits.push(`🌀 Schmerz ${e.pain}/10`);
   for (const s of e.symptoms || []) { const x = label(SYMPTOMS, s); if (x) bits.push(`${x.emoji} ${x.label}`); }
   for (const s of e.mood || []) { const x = label(MOODS, s); if (x) bits.push(`${x.emoji} ${x.label}`); }
+  if (e.libido) bits.push(`🔥 Lust ${e.libido}/5`);
   if (e.body) bits.push(`🫶 ${LEVELS.body[e.body - 1]}`);
   for (const a of e.activity || []) { const x = label(ACTIVITIES, a); if (x) bits.push(`${x.emoji} ${x.label}`); }
   if (!bits.length) return '<p class="muted" style="margin:6px 0 12px">Noch nichts eingetragen.</p>';

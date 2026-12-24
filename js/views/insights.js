@@ -44,22 +44,23 @@ function bodyAndMovement(m) {
   for (const e of state.days.values()) {
     const info = infoFor(e.date, m);
     if (!info) continue;
-    const a = (agg[info.phase] ??= { body: [], energy: [], moveDays: 0, rest: 0, logged: 0, mins: [] });
+    const a = (agg[info.phase] ??= { body: [], energy: [], libido: [], moveDays: 0, rest: 0, logged: 0, mins: [] });
     a.logged++;
     if (e.body) a.body.push(e.body);
     if (e.energy) a.energy.push(e.energy);
+    if (e.libido) a.libido.push(e.libido);
     if (e.activity?.includes('ruhetag')) a.rest++;
     else if (e.activity?.length) { a.moveDays++; if (e.minutes) a.mins.push(e.minutes); }
   }
   const avg = (xs) => (xs.length ? (xs.reduce((x, y) => x + y, 0) / xs.length).toFixed(1) : '–');
-  const rows = Object.keys(PHASES).filter((ph) => agg[ph] && (agg[ph].body.length || agg[ph].moveDays || agg[ph].rest)).map((ph) => {
+  const rows = Object.keys(PHASES).filter((ph) => agg[ph] && (agg[ph].body.length || agg[ph].libido.length || agg[ph].moveDays || agg[ph].rest)).map((ph) => {
     const a = agg[ph];
     return `<tr><td><span style="color:${PHASES[ph].color}">●</span> ${PHASES[ph].short}</td>
-      <td>🫶 ${avg(a.body)}/5 · ⚡ ${avg(a.energy)}/5<br><span class="muted">🏃 ${a.moveDays}× aktiv${a.mins.length ? ` (Ø ${Math.round(a.mins.reduce((x, y) => x + y, 0) / a.mins.length)} Min)` : ''} · 🛋️ ${a.rest}× Ruhetag</span></td></tr>`;
+      <td>🫶 ${avg(a.body)}/5 · ⚡ ${avg(a.energy)}/5 · 🔥 ${avg(a.libido)}/5<br><span class="muted">🏃 ${a.moveDays}× aktiv${a.mins.length ? ` (Ø ${Math.round(a.mins.reduce((x, y) => x + y, 0) / a.mins.length)} Min)` : ''} · 🛋️ ${a.rest}× Ruhetag</span></td></tr>`;
   }).join('');
-  if (!rows) return '<p class="muted">Trag Körpergefühl und Bewegung ein, dann siehst du hier, wie sich beides über deinen Zyklus verändert.</p>';
+  if (!rows) return '<p class="muted">Trag Körpergefühl, Lust und Bewegung ein, dann siehst du hier, wie sich alles über deinen Zyklus verändert.</p>';
   return `<table class="phase-table">${rows}</table>
-    <p class="muted small" style="margin:10px 0 0">Mittelwerte deiner Einträge (1 = unwohl, 5 = richtig gut). Je mehr Zyklen, desto aussagekräftiger. Das sind deine persönlichen Muster, kein Beleg für allgemeine Regeln.</p>`;
+    <p class="muted small" style="margin:10px 0 0">Mittelwerte deiner Einträge für Körpergefühl 🫶, Energie ⚡ und Lust 🔥 (1 = niedrig, 5 = hoch). Je mehr Zyklen, desto aussagekräftiger. Das sind deine persönlichen Muster, kein Beleg für allgemeine Regeln.</p>`;
 }
 
 function favoriteActivities() {
@@ -100,7 +101,7 @@ export function render() {
     <h2>Stimmung je Phase</h2>
     <div class="card">${byPhase(m, 'mood', MOODS)}</div>
 
-    <h2>Körpergefühl &amp; Bewegung</h2>
+    <h2>Körpergefühl, Lust &amp; Bewegung</h2>
     <div class="card">${bodyAndMovement(m)}${favoriteActivities()}</div>
 
     ${painStats(m) ? `<h2>Schmerz</h2>${painStats(m)}` : ''}
