@@ -33,7 +33,7 @@ export function render() {
     else if (info?.predictedPeriod && iso >= t) cls.push('pred');
     else if (info?.ovulation) cls.push('ovu');
     else if (info?.fertile) cls.push('fertile');
-    const hasLog = e && (e.symptoms?.length || e.mood?.length || e.note || e.energy || e.sleep || e.body || e.activity?.length || e.pain);
+    const hasLog = e && (e.flow === 'none' || e.symptoms?.length || e.mood?.length || e.note || e.energy || e.sleep || e.body || e.activity?.length || e.pain);
     const bar = info && !cls.includes('period') ? `<span class="phase-bar" style="background:${PHASES[info.phase].color}"></span>` : '';
     cells.push(`<button class="${cls.join(' ')}" data-action="cal-day" data-date="${iso}" aria-label="${iso}">
       ${d.getDate()}${hasLog ? '<span class="dot"></span>' : ''}${bar}</button>`);
@@ -57,7 +57,7 @@ export function render() {
         <div class="row"><span class="day pred" style="width:26px;font-size:11px">1</span> Periode (vorhergesagt)</div>
         <div class="row"><span class="day fertile" style="width:26px;font-size:11px">1</span> Fruchtbares Fenster (geschätzt)</div>
         <div class="row"><span class="day ovu" style="width:26px;font-size:11px">1</span> Eisprung (geschätzt)</div>
-        <div class="row"><span class="day" style="width:26px;font-size:11px;position:relative">1<span class="dot"></span></span> Symptome / Notiz eingetragen</div>
+        <div class="row"><span class="day" style="width:26px;font-size:11px;position:relative">1<span class="dot"></span></span> Anderes eingetragen (z. B. Stimmung, keine Periode)</div>
       </div>
       <p class="muted" style="margin:12px 0 0">Tippe auf einen Tag, um ihn einzutragen. Vorhersagen sind Schätzungen und <b>keine Verhütungsmethode</b>.</p>
     </div>

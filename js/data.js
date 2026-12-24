@@ -1,6 +1,7 @@
 // Auswahloptionen für den Tageseintrag.
 
 export const FLOW = [
+  { id: 'none', label: 'Keine Periode', drops: 0 },
   { id: 'spotting', label: 'Schmier', drops: 0 },
   { id: 'light', label: 'Leicht', drops: 1 },
   { id: 'medium', label: 'Mittel', drops: 2 },
@@ -27,6 +28,7 @@ export const MOODS = [
   { id: 'ruhig', label: 'Ruhig', emoji: '😌' },
   { id: 'energisch', label: 'Voller Energie', emoji: '⚡' },
   { id: 'verliebt', label: 'Verliebt', emoji: '🥰' },
+  { id: 'lust', label: 'Lust', emoji: '🔥' },
   { id: 'sensibel', label: 'Sensibel', emoji: '🥺' },
   { id: 'gereizt', label: 'Gereizt', emoji: '😤' },
   { id: 'traurig', label: 'Traurig', emoji: '😢' },

@@ -16,6 +16,8 @@ export const PHASES = {
   luteal:       { name: 'Lutealphase', short: 'Luteal', color: 'var(--c-lut)', emoji: '🌙' },
 };
 
+const isPeriodFree = (date) => state.days.get(date)?.flow === 'none';
+
 // Blutungstage zu Perioden zusammenfassen; ein einzelner Tag Pause unterbricht nicht.
 export function detectPeriods() {
   const dates = [...state.days.values()]
@@ -33,7 +35,9 @@ export function detectPeriods() {
   // Startwert aus dem Onboarding nutzen, solange kein echter Eintrag in der Nähe liegt.
   const seed = state.settings.lastPeriodStart;
   if (seed && !periods.some((p) => Math.abs(diffDays(p.start, seed)) < 10)) {
-    const len = state.settings.periodLength;
+    // Ein als "Keine Periode" markierter Tag beendet die geschätzte Periode vorzeitig.
+    let len = 1;
+    while (len < state.settings.periodLength && !isPeriodFree(addDays(seed, len))) len++;
     periods.push({ start: seed, end: addDays(seed, len - 1), length: len, seeded: true });
     periods.sort((a, b) => a.start.localeCompare(b.start));
   }
@@ -100,8 +104,10 @@ export function infoFor(date, m = getModel()) {
   const period = m.periods.find((p) => p.start === start);
   const inPeriod = period && !isPredictedCycle ? date <= period.end : day <= m.periodLength;
   // Bei laufender, noch nicht beendeter Periode zählen geschätzte Resttage mit.
+  // Beendet ist sie, sobald heute als "Keine Periode" markiert ist.
   const inOngoing = period && !period.seeded && start === m.lastStart && date > period.end
-    && day <= m.periodLength && period.end >= addDays(m.today, -1);
+    && day <= m.periodLength && period.end >= addDays(m.today, -1)
+    && !isPeriodFree(m.today);
 
   let phase;
   if (inPeriod || inOngoing) phase = 'menstruation';
