@@ -46,6 +46,11 @@ function headline(info, m) {
   if (info.phase === 'menstruation' && !info.predictedPeriod) {
     return { num: info.day, text: `<b>Periode – Tag ${info.day}</b><br><span class="muted small">Ø ${m.periodLength} Tage lang. Sei lieb zu dir.</span>` };
   }
+  // Heute als "Keine Periode" markiert, obwohl sie fällig ist: neue Schätzung zeigen.
+  if (n === 0 && getDay(m.today).flow === 'none') {
+    const late = m.lateBy > 0 ? `${m.lateBy === 1 ? 'einen Tag' : `${m.lateBy} Tage`} später als erwartet` : 'heute noch nicht da';
+    return { num: m.lateBy ? `+${m.lateBy}` : 1, text: `<b>Periode ${late}</b><br><span class="muted small">Vorhersage angepasst: jetzt ab morgen (${formatShort(m.predicted[0])}) erwartet. Schwankungen von ein paar Tagen sind normal.</span>` };
+  }
   if (m.lateBy > 0) {
     return { num: `+${m.lateBy}`, text: `<b>Periode ${m.lateBy === 1 ? 'einen Tag' : `${m.lateBy} Tage`} später als erwartet</b><br><span class="muted small">Schwankungen von ein paar Tagen sind normal. Trag sie ein, sobald sie kommt.</span>` };
   }
